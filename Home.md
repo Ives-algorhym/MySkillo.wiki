@@ -46,7 +46,7 @@ Read the Architecture section before reading any feature section.
 
 | Page | Description |
 |---|---|
-| [PRD v1.0](Feature-Video-Resume-PRD) | Product requirements — problem, KPIs, 6-day timeline, risks |
+| [PRD v1.0](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-%E2%80%90-Video-Resume-PRD-v1.0) | Product requirements — problem, KPIs, 6-day timeline, risks |
 | [Design](Feature-Video-Resume-Design) | Figma explorations, screen designs, direction decisions |
 | [Ubiquitous Language](Feature-Video-Resume-Ubiquitous-Language) | Every domain term defined and frozen before code |
 | [BDD Scenarios](Feature-Video-Resume-BDD-Scenarios) | 38 scenarios across 6 features — the test contract |
