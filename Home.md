@@ -19,7 +19,7 @@ Read the Architecture section before reading any feature section.
 | Page | Description |
 |---|---|
 | [Architecture Overview](Architecture-Overview) | Package map, dependency rule, communication patterns, composition flow |
-| [Discussion Index](Discussion-Index) | Every architecture discussion indexed by topic and decision |
+| [Discussion Index](https://github.com/Ives-algorhym/MySkillo/discussions/categories/architecture-decision) | Every architecture discussion indexed by topic and decision |
 
 ---
 
