@@ -1,5 +1,5 @@
-
-[text](url)> Every term used in code, tests, PRD, and GitHub issues
+###
+> Every term used in code, tests, PRD, and GitHub issues
 > must map exactly to the definitions below. No synonyms. No abbreviations.
 
 ---
