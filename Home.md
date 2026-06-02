@@ -58,7 +58,7 @@ Read the Architecture section before reading any feature section.
 
 | Resource | Link |
 |---|---|
-| GitHub Discussions | [View all discussions](../../discussions) |
+| GitHub Discussions | [View all discussions](https://github.com/Ives-algorhym/MySkillo/discussions) |
 | GitHub Issues | [View all issues](../../issues) |
 | CI/CD pipeline | [View runs](../../actions) |
 | README | [View](../../blob/main/README.md) |
