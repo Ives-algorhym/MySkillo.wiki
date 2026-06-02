@@ -66,3 +66,15 @@ Read the Architecture section before reading any feature section.
 ---
 
 ## Wiki conventions
+
+| Convention | Rule |
+|---|---|
+| Page naming | Layer — Sublayer — Topic · Example: `Feature — Video Resume — PRD v1.0` |
+| Decision format | Every decision has an owner and a date · decisions are never deleted — only superseded |
+| Discussion links | Every Wiki page links to the discussion where its decisions were made |
+| Version suffix | Pages with breaking changes get a new page · old pages kept for historical reference |
+
+---
+
+*MySkillo — internal documentation — confidential*
+*Last updated: June 2026*
