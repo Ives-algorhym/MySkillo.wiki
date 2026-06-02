@@ -49,7 +49,7 @@ Read the Architecture section before reading any feature section.
 | [PRD v1.0](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-%E2%80%90-Video-Resume-PRD-v1.0) | Product requirements — problem, KPIs, 6-day timeline, risks |
 | [Design](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-Design) | Figma explorations, screen designs, direction decisions |
 | [Ubiquitous Language](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-Ubiquitous-Language) | Every domain term defined and frozen before code |
-| [BDD Scenarios](Feature-Video-Resume-BDD-Scenarios) | 38 scenarios across 6 features — the test contract |
+| [BDD Scenarios](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-BDD-Scenarios) | 38 scenarios across 6 features — the test contract |
 | [Decision Log](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-Decision-Log) | All cross-functional decisions with owners and dates |
 
 ---
