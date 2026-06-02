@@ -26,7 +26,11 @@
 | `WordsPerMinute` | A positive integer. Ideal range 130–160 is a domain rule, not a UI rule. |
 | `Suggestion` | A plain-language coaching instruction derived from the lowest scoring `DimensionType`. Maximum 3 per `CoachingReport`. |
 | `TakeDuration` | A time interval bounded 0–90 seconds. Cannot exceed 90 seconds — enforced by type, not by caller. |
-
+| `VerifiedLocation` | — a value object produced only after MKLocalSearch confirms
+    the typed string maps to a real place
+  — cannot be constructed from an unverified string
+  — has displayName (String) and coordinate (CLLocationCoordinate2D). |
+    
 ---
 
 ### Domain events
