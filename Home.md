@@ -61,7 +61,7 @@ Read the Architecture section before reading any feature section.
 | GitHub Discussions | [View all discussions](https://github.com/Ives-algorhym/MySkillo/discussions) |
 | GitHub Issues | [View all issues](https://github.com/Ives-algorhym/MySkillo/issues) |
 | CI/CD pipeline | [View runs](https://github.com/Ives-algorhym/MySkillo/actions/workflows/swift.yml) |
-| README | [View](../../blob/main/README.md) |
+| README | [View](.[./../blob/main/README.md](https://github.com/Ives-algorhym/MySkillo#)) |
 
 ---
 
