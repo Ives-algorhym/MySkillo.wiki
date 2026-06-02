@@ -1,55 +1,4 @@
-<head></head><h1 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Architecture Overview</h1><blockquote style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>All decisions documented here were made in architecture discussions. Links to each discussion are provided at the end of every section.</p></blockquote><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Table of contents</h2><ul style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#philosophy">Philosophy</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#package-structure">Package structure</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#dependency-rule">Dependency rule</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#package-responsibilities">Package responsibilities</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#communication-patterns">Communication patterns</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#dependency-injection">Dependency injection</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#logging-architecture">Logging architecture</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#composition-flow">Composition flow</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#presentation-strategy">Presentation strategy</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#resume--internal-layers">Resume — internal layers</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#adding-a-new-feature">Adding a new feature</a></li><li><a href="https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#open-items--v2">Open items — v2</a></li></ul><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Philosophy</h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Two principles govern every architectural decision in this project.</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>1. The compiler is the best code reviewer.</strong><span class="Apple-converted-space"> </span>Swift packages enforce boundaries at compile time — not by convention, not by code review. A wrong dependency is a compile error.</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><strong>2. Convention is not architecture.</strong><span class="Apple-converted-space"> </span>A rule that the compiler does not enforce is a rule that will eventually be broken under deadline pressure.</p><blockquote style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>→ Full discussion:<span class="Apple-converted-space"> </span><a href="https://claude.ai/discussions/1">Discussion #1 — Project structure + dependency rule</a></p></blockquote><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Package structure</h2><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code>MySkillo (UIKit app host)
-│
-├── Platform/
-│   ├── PlatformContracts      ← feature-facing platform abstractions
-│   └── Logging                ← concrete logging infrastructure
-│
-├── FeatureSupport/
-│   └── FeatureContracts       ← boundary contracts (app ↔ features)
-│
-├── Features/
-│   └── Resume                 ← video resume feature (v1)
-│
-└── AppCore                    ← composition root · DI container · wiring
-</code></pre><blockquote style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>→ Full discussion:<span class="Apple-converted-space"> </span><a href="https://claude.ai/discussions/1">Discussion #1 — Project structure + dependency rule</a></p></blockquote><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Dependency rule</h2><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">One rule. Absolute. No exceptions.</p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code>Dependencies point inward only.
-Inner layers never import outer layers.
-</code></pre><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code>         ┌─────────────────────────────┐
-         │           AppCore           │ ← imports everything
-         └──────────────┬──────────────┘
-                        │ depends on
-         ┌──────────────▼──────────────┐
-         │       FeatureContracts      │ ← boundary
-         └──────────────┬──────────────┘
-                        │ implemented by
-         ┌──────────────▼──────────────┐
-         │            Resume           │ ← imports contracts only
-         └──────────────┬──────────────┘
-                        │ depends on
-         ┌──────────────▼──────────────┐
-         │      PlatformContracts      │ ← platform abstractions
-         └──────────────┬──────────────┘
-                        │ implemented by
-         ┌──────────────▼──────────────┐
-         │            Logging          │ ← infrastructure
-         └─────────────────────────────┘
-</code></pre><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><code>AppCore           → can import anything
-FeatureContracts  → can import UIKit · SwiftUI
-Resume            → can import FeatureContracts · PlatformContracts only
-                    CANNOT import AppCore
-                    CANNOT import Logging
-                    CANNOT import other features
-PlatformContracts → can import Foundation only
-Logging           → CANNOT be imported by features
-</code></pre><blockquote style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p>→ Full discussion:<span class="Apple-converted-space"> </span><a href="https://claude.ai/discussions/1">Discussion #1 — Project structure + dependency rule</a></p></blockquote><hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><h2 style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;">Package responsibilities</h2>
-Package | Owner | Imported by | Purpose
--- | -- | -- | --
-PlatformContracts | Platform | every feature | platform abstractions features depend on
-Logging | Platform | AppCore only | DefaultLogger · LogSink · InMemoryLogSink
-FeatureContracts | Architecture | AppCore + features | boundary contracts between app and features
-AppCore | Architecture | app target only | composition root · wiring · DI container
-Resume | Feature | AppCore only | video resume feature
-
-<hr style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-line: none; text-decoration-thickness: auto; text-decoration-style: solid;"><em>MySkillo — internal documentation — confidential</em><span class="Apple-converted-space"> </span><em>Last updated: June 2026</em></p># Architecture Overview
+# Architecture Overview
 
 > All decisions documented here were made in architecture discussions.
 > Links to each discussion are provided at the end of every section.
@@ -58,18 +7,18 @@ Resume | Feature | AppCore only | video resume feature
 
 ## Table of contents
 
-- [[Philosophy](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#philosophy)](#philosophy)
-- [[Package structure](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#package-structure)](#package-structure)
-- [[Dependency rule](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#dependency-rule)](#dependency-rule)
-- [[Package responsibilities](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#package-responsibilities)](#package-responsibilities)
-- [[Communication patterns](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#communication-patterns)](#communication-patterns)
-- [[Dependency injection](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#dependency-injection)](#dependency-injection)
-- [[Logging architecture](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#logging-architecture)](#logging-architecture)
-- [[Composition flow](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#composition-flow)](#composition-flow)
-- [[Presentation strategy](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#presentation-strategy)](#presentation-strategy)
-- [[Resume — internal layers](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#resume--internal-layers)](#resume--internal-layers)
-- [[Adding a new feature](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#adding-a-new-feature)](#adding-a-new-feature)
-- [[Open items — v2](https://claude.ai/chat/16e9de15-78ac-45de-9047-6d27f7587aa3#open-items--v2)](#open-items--v2)
+- [Philosophy](#philosophy)
+- [Package structure](#package-structure)
+- [Dependency rule](#dependency-rule)
+- [Package responsibilities](#package-responsibilities)
+- [Communication patterns](#communication-patterns)
+- [Dependency injection](#dependency-injection)
+- [Logging architecture](#logging-architecture)
+- [Composition flow](#composition-flow)
+- [Presentation strategy](#presentation-strategy)
+- [Resume — internal layers](#resume--internal-layers)
+- [Adding a new feature](#adding-a-new-feature)
+- [Open items — v2](#open-items--v2)
 
 ---
 
@@ -83,7 +32,7 @@ Swift packages enforce boundaries at compile time — not by convention, not by 
 **2. Convention is not architecture.**
 A rule that the compiler does not enforce is a rule that will eventually be broken under deadline pressure.
 
-> → Full discussion: [[Discussion #1 — Project structure + dependency rule](https://claude.ai/discussions/1)](../../discussions/1)
+> → Full discussion: [Discussion #1 — Project structure + dependency rule](../../discussions/1)
 
 ---
 
@@ -105,7 +54,7 @@ MySkillo (UIKit app host)
 └── AppCore                    ← composition root · DI container · wiring
 ```
 
-> → Full discussion: [[Discussion #1 — Project structure + dependency rule](https://claude.ai/discussions/1)](../../discussions/1)
+> → Full discussion: [Discussion #1 — Project structure + dependency rule](../../discussions/1)
 
 ---
 
@@ -151,7 +100,7 @@ PlatformContracts → can import Foundation only
 Logging           → CANNOT be imported by features
 ```
 
-> → Full discussion: [[Discussion #1 — Project structure + dependency rule](https://claude.ai/discussions/1)](../../discussions/1)
+> → Full discussion: [Discussion #1 — Project structure + dependency rule](../../discussions/1)
 
 ---
 
@@ -165,7 +114,7 @@ Logging           → CANNOT be imported by features
 | `AppCore` | Architecture | app target only | composition root · wiring · DI container |
 | `Resume` | Feature | AppCore only | video resume feature |
 
-> → Full discussion: [[Discussion #1](https://claude.ai/discussions/1)](../../discussions/1) · [[Discussion #2](https://claude.ai/discussions/2)](../../discussions/2) · [[Discussion #3](https://claude.ai/discussions/3)](../../discussions/3) · [[Discussion #4](https://claude.ai/discussions/4)](../../discussions/4) · [[Discussion #5](https://claude.ai/discussions/5)](../../discussions/5)
+> → Full discussion: [Discussion #1](../../discussions/1) · [Discussion #2](../../discussions/2) · [Discussion #3](../../discussions/3) · [Discussion #4](../../discussions/4) · [Discussion #5](../../discussions/5)
 
 ---
 
@@ -219,7 +168,7 @@ public enum ResumeRegister: DependencyRegistering {
 }
 ```
 
-> → Full discussion: [[Discussion #1 — Project structure + dependency rule](https://claude.ai/discussions/1)](../../discussions/1)
+> → Full discussion: [Discussion #1 — Project structure + dependency rule](../../discussions/1)
 
 ---
 
@@ -247,7 +196,7 @@ enum ResolutionError: Error {
 }
 ```
 
-> → Full discussion: [[Discussion #5 — AppCore](https://claude.ai/discussions/5)](../../discussions/5)
+> → Full discussion: [Discussion #5 — AppCore](../../discussions/5)
 
 ---
 
@@ -282,7 +231,7 @@ DefaultLogger → [LogSink]
                   └── CrashSink        (v2)
 ```
 
-> → Full discussion: [[Discussion #2 — PlatformContracts](https://claude.ai/discussions/2)](../../discussions/2) · [[Discussion #3 — Logging](https://claude.ai/discussions/3)](../../discussions/3)
+> → Full discussion: [Discussion #2 — PlatformContracts](../../discussions/2) · [Discussion #3 — Logging](../../discussions/3)
 
 ---
 
@@ -323,7 +272,7 @@ public static let development = Environment(
 )
 ```
 
-> → Full discussion: [[Discussion #5 — AppCore](https://claude.ai/discussions/5)](../../discussions/5)
+> → Full discussion: [Discussion #5 — AppCore](../../discussions/5)
 
 ---
 
@@ -350,7 +299,7 @@ Infrastructure/  one implementation — serves both paths
 | Navigation | UINavigationController | NavigationStack |
 | Memory | manual weak references | structured concurrency |
 
-> → Full discussion: [[Discussion #5 — AppCore](https://claude.ai/discussions/5)](../../discussions/5)
+> → Full discussion: [Discussion #5 — AppCore](../../discussions/5)
 
 ---
 
@@ -385,7 +334,7 @@ Resume/Sources/Resume/
         └── Identity/
 ```
 
-> → Full discussion: [[Discussion #47 — Video Resume feature kickoff](https://claude.ai/discussions/47)](../../discussions/47)
+> → Full discussion: [Discussion #47 — Video Resume feature kickoff](../../discussions/47)
 
 ---
 
@@ -404,7 +353,7 @@ Step 5 — Add to FeatureRegistry:   OnboardingRegister.self
 > Adding a new feature never requires modifying existing feature packages.
 > Only AppCore wiring and FeatureContracts change.
 
-> → Full discussion: [[Discussion #1 — Project structure + dependency rule](https://claude.ai/discussions/1)](../../discussions/1)
+> → Full discussion: [Discussion #1 — Project structure + dependency rule](../../discussions/1)
 
 ---
 
@@ -423,15 +372,15 @@ Step 5 — Add to FeatureRegistry:   OnboardingRegister.self
 
 | Resource | Link |
 |---|---|
-| Discussion #1 — Project structure + dependency rule | [[View](https://claude.ai/discussions/1)](../../discussions/1) |
-| Discussion #2 — PlatformContracts | [[View](https://claude.ai/discussions/2)](../../discussions/2) |
-| Discussion #3 — Logging | [[View](https://claude.ai/discussions/3)](../../discussions/3) |
-| Discussion #4 — FeatureContracts | [[View](https://claude.ai/discussions/4)](../../discussions/4) |
-| Discussion #5 — AppCore | [[View](https://claude.ai/discussions/5)](../../discussions/5) |
-| Discussion #47 — Video Resume feature kickoff | [[View](https://claude.ai/discussions/47)](../../discussions/47) |
-| Wiki — Ubiquitous Language | [[View](https://claude.ai/chat/Feature-Video-Resume-Ubiquitous-Language)](Feature-Video-Resume-Ubiquitous-Language) |
-| Wiki — BDD Scenarios | [[View](https://claude.ai/chat/Feature-Video-Resume-BDD-Scenarios)](Feature-Video-Resume-BDD-Scenarios) |
-| Wiki — Home | [[View](https://claude.ai/chat/Home)](Home) |
+| Discussion #1 — Project structure + dependency rule | [View](../../discussions/1) |
+| Discussion #2 — PlatformContracts | [View](../../discussions/2) |
+| Discussion #3 — Logging | [View](../../discussions/3) |
+| Discussion #4 — FeatureContracts | [View](../../discussions/4) |
+| Discussion #5 — AppCore | [View](../../discussions/5) |
+| Discussion #47 — Video Resume feature kickoff | [View](../../discussions/47) |
+| Wiki — Ubiquitous Language | [View](Feature-Video-Resume-Ubiquitous-Language) |
+| Wiki — BDD Scenarios | [View](Feature-Video-Resume-BDD-Scenarios) |
+| Wiki — Home | [View](Home) |
 
 ---
 
