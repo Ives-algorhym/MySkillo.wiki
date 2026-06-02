@@ -50,7 +50,7 @@ Read the Architecture section before reading any feature section.
 | [Design](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-Design) | Figma explorations, screen designs, direction decisions |
 | [Ubiquitous Language](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-Ubiquitous-Language) | Every domain term defined and frozen before code |
 | [BDD Scenarios](Feature-Video-Resume-BDD-Scenarios) | 38 scenarios across 6 features — the test contract |
-| [Decision Log](Feature-Video-Resume-Decision-Log) | All cross-functional decisions with owners and dates |
+| [Decision Log](https://github.com/Ives-algorhym/MySkillo/wiki/Feature-—-Video-Resume-—-Decision-Log) | All cross-functional decisions with owners and dates |
 
 ---
 
