@@ -27,7 +27,7 @@ Read the Architecture section before reading any feature section.
 
 | Page | Description |
 |---|---|
-| [PlatformContracts](Platform-PlatformContracts) | Logging protocol design — what features depend on |
+| [PlatformContracts](https://github.com/Ives-algorhym/MySkillo/wiki/Platform-—-PlatformContracts) | Logging protocol design — what features depend on |
 | [Logging](Platform-Logging) | DefaultLogger, LogSink fan-out, InMemoryLogSink test spy |
 
 ---
