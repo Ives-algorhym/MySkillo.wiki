@@ -1,4 +1,3 @@
-# Platform — PlatformContracts
 
 > For the full decision discussion see [Discussion #3 — PlatformContracts](https://github.com/Ives-algorhym/MySkillo/discussions/75)
 
